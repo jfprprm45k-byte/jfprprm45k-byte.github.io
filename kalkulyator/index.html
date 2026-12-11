@@ -605,26 +605,32 @@ a,button,input,.calc__seg,.bonus__dots i{touch-action:manipulation;-webkit-tap-h
   });
 })();
 </script>
-
 <script>
 (function(){
+  /* убираем прошлый снег, если он был */
+  [].slice.call(document.querySelectorAll('canvas')).forEach(function(old){
+    if(old.style.zIndex === '8000') old.remove();
+  });
+
   var root = document.documentElement;
   if(root.classList.contains('lite')) return;
   if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
+  /* контент выше снега */
+  var st = document.createElement('style');
+  st.textContent = '.hero__inner,.calc__inner,.bonus__inner{position:relative;z-index:2}';
+  document.head.appendChild(st);
+
   var c = document.createElement('canvas');
   c.setAttribute('aria-hidden','true');
-  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8000';
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
   document.body.appendChild(c);
   var ctx = c.getContext('2d');
 
   var W = 0, H = 0, flakes = [], raf = 0;
   var COUNT = window.innerWidth >= 900 ? 55 : 28;
 
-  function resize(){
-    W = c.width = window.innerWidth;
-    H = c.height = window.innerHeight;
-  }
+  function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
   function make(top){
     return {
       x: Math.random() * W,
@@ -644,13 +650,11 @@ a,button,input,.calc__seg,.bonus__dots i{touch-action:manipulation;-webkit-tap-h
     ctx.clearRect(0, 0, W, H);
     for(var i = 0; i < flakes.length; i++){
       var f = flakes[i];
-      f.y += f.v;
-      f.s += 0.012;
-      f.x += Math.sin(f.s) * 0.35;
+      f.y += f.v; f.s += 0.012; f.x += Math.sin(f.s) * 0.35;
       if(f.y > H + 10){ flakes[i] = make(true); continue; }
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = 'rgba(160,188,235,' + f.a + ')';
+      ctx.fillStyle = 'rgba(140,170,225,' + f.a + ')';
       ctx.fill();
     }
     raf = requestAnimationFrame(tick);
