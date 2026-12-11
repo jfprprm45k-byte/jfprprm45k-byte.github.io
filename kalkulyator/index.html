@@ -515,3 +515,84 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
   })();
 </script>
 <!-- ===== /БЛОК «FAQ + КНОПКА» ===== -->
+<script>
+(function(){
+  var REF = 'https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&utm_content=blank&utm_campaign=site';
+
+  function fix(){
+    var links = document.querySelectorAll('a[href*="reg.eda.yandex.ru"]');
+    for(var i = 0; i < links.length; i++){
+      if(links[i].getAttribute('href') !== REF) links[i].setAttribute('href', REF);
+    }
+  }
+
+  fix();
+
+  if('MutationObserver' in window){
+    new MutationObserver(fix).observe(document.body, {childList:true, subtree:true});
+  }
+})();
+</script>
+<style>
+/* тап срабатывает сразу, без ожидания двойного касания */
+a,button,input,.calc__seg,.bonus__dots i{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* на тач-экранах отключаем hover-эффекты: из-за них нужен второй тап */
+@media (hover:none){
+  .calc__cta:hover,.hero__cta:hover,.topbar__cta:hover,
+  .calc__city:hover,.calc__seg:hover,.city-picker__item:hover,
+  .city-picker__close:hover,.bonus a.bonus__card:hover{
+    transform:none!important;
+    box-shadow:none!important;
+  }
+  .calc__cta:hover,.hero__cta:hover,.topbar__cta:hover{background:#FFDD00!important}
+  .calc .calc__city:hover,.calc .calc__seg:not(.is-active):hover{background-color:#EEF3FC!important}
+  .calc .calc__seg.is-active:hover{background-color:#FFDD00!important}
+  .city-picker__item:hover{background:none}
+}
+
+/* точки каруселей: удобная зона нажатия */
+.bonus__dots{gap:4px}
+.bonus__dots i{margin:0 7px}
+.bonus__dots i::after{inset:-14px -10px}
+</style>
+
+<script>
+/* ТОЧКИ КАРУСЕЛЕЙ: один простой обработчик вместо трёх старых */
+(function(){
+  [['bonusDots','bonusTrack'],['condDots','condTrack']].forEach(function(p){
+    var box = document.getElementById(p[0]), track = document.getElementById(p[1]);
+    if(!box || !track) return;
+    var raf = 0;
+
+    /* глушим старые обработчики касаний */
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','touchmove'].forEach(function(t){
+      box.addEventListener(t, function(e){ e.stopPropagation(); }, true);
+    });
+
+    function go(idx, n){
+      var cards = track.children, max = track.scrollWidth - track.clientWidth;
+      var ci = Math.round(idx * (cards.length - 1) / (n - 1));
+      var to = idx >= n - 1 ? max : Math.min(max, Math.max(0, cards[ci].offsetLeft - track.offsetLeft));
+      var from = track.scrollLeft;
+      if(Math.abs(to - from) < 2) return;
+      cancelAnimationFrame(raf);
+      track.style.scrollSnapType = 'none';
+      var t0 = null, dur = 400;
+      function step(t){
+        if(t0 === null) t0 = t;
+        var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        track.scrollLeft = from + (to - from) * e;
+        if(k < 1){ raf = requestAnimationFrame(step); }
+        else { track.scrollLeft = to; track.style.scrollSnapType = ''; }
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    box.addEventListener('click', function(e){
+      e.stopPropagation();
+      var el = e.target;
+      while(el && el !== box && el.tagName !== 'I') el = el.parentNode;
+      if(!el || el === box) return;
+      var list = [].slice.call(box.children), idx = list.indexOf(el), n = list.length;
+      if(idx < 0 || n
