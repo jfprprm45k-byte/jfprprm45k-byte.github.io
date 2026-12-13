@@ -41,17 +41,6 @@ imagesizes="(min-width:900px) 620px, 112vw">
 <script>(function(){var s=document.documentElement,o=location.search;if(/[?&]lite=0/.test(o))return;function r(){s.classList.add("lite")}if(/[?&]lite=1/.test(o)){r();return}var d=window.matchMedia&&matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)").matches,v=/Android/i.test(navigator.userAgent);if(!(!d&&!v)){var n=navigator.hardwareConcurrency,t=navigator.deviceMemory,u=d?n&&n<=4||t&&t<=4:n&&n<=4||t&&t<=3,c=navigator.connection;if(c&&c.saveData&&(u=!0),u){r();return}window.addEventListener("load",function(){setTimeout(function(){if(document.hidden)return;var f=0,i=0,a=0;function m(e){if(!document.hidden&&!(a&&e-a>500)){if(a=e,i||(i=e),f++,e-i<1200){requestAnimationFrame(m);return}f/((e-i)/1e3)<40&&r()}}requestAnimationFrame(m)},800)})}})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap">
 <style>
-.ticker{overflow:hidden;background:#fd0;margin:0 0 18px;padding:14px 0}
-@media(max-width:899px){.ticker{margin-left:-20px;margin-right:-20px}}
-.ticker__run{display:flex;width:max-content;animation:ticker 20s linear infinite}
-.ticker__set{display:flex;flex-shrink:0;min-width:600px;justify-content:space-around}
-.ticker__set span{display:flex;align-items:center;white-space:nowrap;padding:0 14px;font-family:Unbounded,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;font-weight:600;line-height:1.3;color:#161616}
-.ticker__set span:before{content:"";width:6px;height:6px;background:#161616;margin-right:12px}
-@keyframes ticker{to{transform:translateX(-50%)}}
-html.lite .ticker__run{width:auto}
-html.lite .ticker__set{min-width:0;width:100%;flex-wrap:wrap;justify-content:center;gap:6px 0}
-html.lite .ticker__set+.ticker__set{display:none}
-@media(prefers-reduced-motion:reduce){.ticker__run{width:auto;animation:none}.ticker__set{min-width:0;width:100%;flex-wrap:wrap;justify-content:center;gap:6px 0}.ticker__set+.ticker__set{display:none}}
 </style>
 
   <!-- Yandex.Metrika counter -->
@@ -67,6 +56,64 @@ html.lite .ticker__set+.ticker__set{display:none}
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/113961313" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
+<style>
+/* переход «лист со скруглёнными углами» */
+.hero{background:linear-gradient(180deg,#e9f1fd 0%,#dbe8fc 60%,#c9dbf8 100%)!important;padding-bottom:58px!important}
+.hero__title{margin-bottom:10px}
+.hero__text{margin-bottom:16px}
+.calc{position:relative;z-index:2;margin:-40px 0 0!important;width:100%!important;border-radius:40px 40px 0 0;box-shadow:0 -10px 30px rgba(38,70,130,.12)}
+@media(max-width:899px){.hero__body{margin-top:-104px!important;position:relative}}
+@media(min-width:900px){.calc{border-radius:56px 56px 0 0}}
+/* синий лист под карточками */
+#bonus,#cond,#contact{background:#191e28!important;margin:0!important;border-radius:0;width:100%;padding:36px 20px 24px}
+#bonus{position:relative;z-index:2;margin-top:-24px!important;border-radius:40px 40px 0 0;padding-top:44px}
+#contact{border-radius:0 0 40px 40px;padding-bottom:40px;margin-bottom:24px!important}
+#bonus .bonus__title,#cond .bonus__title,#contact .bonus__title{color:#fff}
+#bonus .bonus__dots i,#cond .bonus__dots i{background:#ffffff80!important}
+#bonus .bonus__dots i.is-on,#cond .bonus__dots i.is-on{background:#fff!important}
+@media(min-width:900px){#bonus{border-radius:56px 56px 0 0}#contact{border-radius:0 0 56px 56px}}
+/* шаги регистрации */
+.steps{max-width:680px;margin:0 auto;padding:16px 12px 32px;color-scheme:light only}
+.steps__title{font-size:clamp(28px,8vw,44px);font-weight:900;letter-spacing:-.025em;line-height:1.1;color:#1b1f2a;text-align:center;margin-bottom:20px}
+.steps__list{list-style:none;display:grid;gap:8px}
+.steps__card{background:#191e28;color:#fff;border-radius:32px;padding:26px 24px 28px}
+.steps__num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#4b9bfa;font-size:20px;font-weight:800;margin-bottom:18px}
+.steps__card h3{font-size:21px;font-weight:800;line-height:1.25;margin-bottom:10px}
+.steps__card p{font-size:15px;line-height:1.45;color:#a3a6ad}
+.steps__cta{display:block;margin-top:14px;padding:20px;border-radius:999px;background:#fd0;color:#141414;font-size:19px;font-weight:800;text-align:center;text-decoration:none}
+/* доход по центру, без столбиков */
+.calc .calc__bars{display:none!important}
+.calc .calc__result{align-items:center!important;text-align:center;padding:26px 12px!important}
+.calc .calc__result>div{width:100%}
+.calc .calc__result-value{display:grid!important;grid-template-columns:auto auto;justify-content:center;align-items:baseline;gap:4px 10px;width:100%!important;font-size:clamp(36px,12vw,52px)!important}
+.calc .calc__result-row-tag{font-size:20px;text-align:right}
+.calc .calc__result-row-num{text-align:left}
+@media(min-width:900px){.calc .calc__result-value{font-size:48px!important}}
+/* подвал */
+.site-foot{background:#191e28;border-radius:40px 40px 0 0;padding:44px 20px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:2}
+.site-foot__logo{width:72px;height:auto;margin-bottom:14px}
+.site-foot__name{font-size:28px;font-weight:900;letter-spacing:-.025em;color:#fff;margin-bottom:8px}
+.site-foot__tag{background:#fd0;color:#161616;font-size:13px;font-weight:800;border-radius:999px;padding:5px 14px;margin-bottom:24px}
+.site-foot__req{font-size:14px;line-height:1.7;color:#a3a6ad}
+.site-foot__copy{font-size:13px;color:#6f737c;margin-top:18px}
+@media(min-width:900px){.site-foot{border-radius:56px 56px 0 0}}
+.site-foot__lockup{margin-bottom:28px}
+.site-foot__name{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(34px,11vw,48px);margin:0 0 8px;white-space:nowrap}
+.site-foot__logo{width:56px;margin:0}
+.site-foot__tag{background:none;padding:0;margin:0;text-align:left;font-size:18px;color:#a3a6ad;border-radius:0}
+.site-foot__name{font-family:"YS Display","Fira Sans Condensed",-apple-system,Segoe UI,Roboto,sans-serif;font-weight:500;letter-spacing:0;font-size:clamp(38px,12vw,56px)}
+.calc .calc__value-pill i{display:none}
+.site-foot__policy{margin-top:20px;max-width:560px;font-size:13px;line-height:1.55;color:#a3a6ad;text-align:left}
+.site-foot__policy summary{cursor:pointer;text-align:center;text-decoration:underline}
+.site-foot__policy p{margin-top:10px}
+.site-foot__policy a{color:#4b9bfa}
+.cookie{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;z-index:9000;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 12px 12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;line-height:1.4;color:#161616}
+.cookie[hidden]{display:none}
+.cookie p{flex:1;margin:0}
+.cookie a{color:#2563d9}
+.cookie button{border:0;border-radius:999px;background:#fd0;color:#161616;font-family:inherit;font-size:14px;font-weight:800;padding:11px 16px;cursor:pointer}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500&display=swap">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -74,7 +121,7 @@ html.lite .ticker__set+.ticker__set{display:none}
 <span class="brand__ico"><img src="https://optim.tildacdn.com/tila3435-3633-4536-a536-393535653837/-/resize/240x/-/format/webp/B44D4E66-DB98-4517-B.webp" alt="" width="93" height="100" decoding="async" draggable="false"></span>
 <span class="brand__txt"><b>Яндекс Еда</b><i>Партнёр</i></span>
 </a>
-<a class="topbar__cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&utm_content=blank" target="_blank" rel="noopener noreferrer">Стать курьером</a>
+<a class="topbar__cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer">Стать курьером</a>
 </header>
 <main id="main">
 <section class="hero">
@@ -86,8 +133,8 @@ sizes="(min-width:900px) 620px, 112vw"
 width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="high" decoding="async" draggable="false"></div>
 <div class="hero__body">
 <h1 class="hero__title">Заработайте к праздникам с Яндекс Едой</h1>
-<div class="ticker"><div class="ticker__run"><div class="ticker__set"><span>Свободный график</span><span>Выплаты каждый день</span><span>Можно пешком</span></div><div class="ticker__set" aria-hidden="true"><span>Свободный график</span><span>Выплаты каждый день</span><span>Можно пешком</span></div></div></div>
-<p class="hero__text">Перед праздниками заказов больше. Узнайте, сколько можно заработать курьером в вашем городе.</p>
+
+<p class="hero__text">Свободный график и выплаты каждый день. Доставляйте пешком, на велосипеде или авто.</p>
 <a class="hero__cta" href="#calc">Рассчитать доход к праздникам</a>
 <a class="hero__arrow" href="#calc" aria-label="Листайте вниз">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -153,7 +200,7 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
 </div>
 <div class="calc__bars" id="calcBars"><i></i><i></i><i></i><i></i></div>
 </div>
-<a class="calc__cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&utm_content=blank" target="_blank" rel="noopener noreferrer">Стать курьером</a>
+<a class="calc__cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer">Стать курьером</a>
 <p class="calc__note">Расчёт примерный и не является офертой. Фактический доход зависит от города, времени суток, количества заказов и условий сервиса.</p>
 </div>
 </div>
@@ -169,7 +216,7 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
 <div class="bonus__card c4"><div class="bonus__pic"><img src="https://optim.tildacdn.com/tila3239-3036-4535-a135-643039356664/-/contain/450x300/center/center/-/format/webp/3070EE94-C6AD-4966-8.webp" srcset="https://optim.tildacdn.com/tila3239-3036-4535-a135-643039356664/-/contain/300x200/center/center/-/format/webp/3070EE94-C6AD-4966-8.webp 300w, https://optim.tildacdn.com/tila3239-3036-4535-a135-643039356664/-/contain/450x300/center/center/-/format/webp/3070EE94-C6AD-4966-8.webp 450w, https://optim.tildacdn.com/tila3239-3036-4535-a135-643039356664/-/contain/600x400/center/center/-/format/webp/3070EE94-C6AD-4966-8.webp 600w" sizes="(min-width:900px) 235px, (min-width:600px) 310px, 45vw" alt="" width="520" height="347" loading="lazy" decoding="async" draggable="false"></div><div class="bonus__text">Яндекс Байк<br>за 1₽ в неделю</div></div>
 <div class="bonus__card c5"><div class="bonus__pic"><img src="https://optim.tildacdn.com/tila3538-3066-4266-b632-346664343531/-/contain/450x300/center/center/-/format/webp/38B9BE45-29E8-4379-B.webp" srcset="https://optim.tildacdn.com/tila3538-3066-4266-b632-346664343531/-/contain/300x200/center/center/-/format/webp/38B9BE45-29E8-4379-B.webp 300w, https://optim.tildacdn.com/tila3538-3066-4266-b632-346664343531/-/contain/450x300/center/center/-/format/webp/38B9BE45-29E8-4379-B.webp 450w, https://optim.tildacdn.com/tila3538-3066-4266-b632-346664343531/-/contain/600x400/center/center/-/format/webp/38B9BE45-29E8-4379-B.webp 600w" sizes="(min-width:900px) 235px, (min-width:600px) 310px, 45vw" alt="" width="520" height="347" loading="lazy" decoding="async" draggable="false"></div><div class="bonus__text">Яндекс Плюс<br>в подарок</div></div>
 <div class="bonus__card c6"><div class="bonus__pic"><img src="https://optim.tildacdn.com/tila6136-3461-4938-b965-393031343938/-/resize/450x/-/format/webp/D0FA5A25-D08B-448B-A.webp" srcset="https://optim.tildacdn.com/tila6136-3461-4938-b965-393031343938/-/resize/300x/-/format/webp/D0FA5A25-D08B-448B-A.webp 300w, https://optim.tildacdn.com/tila6136-3461-4938-b965-393031343938/-/resize/450x/-/format/webp/D0FA5A25-D08B-448B-A.webp 450w, https://optim.tildacdn.com/tila6136-3461-4938-b965-393031343938/-/resize/600x/-/format/webp/D0FA5A25-D08B-448B-A.webp 600w" sizes="(min-width:900px) 235px, (min-width:600px) 310px, 45vw" alt="" width="520" height="520" loading="lazy" decoding="async" draggable="false"></div><div class="bonus__text">реферальная<br>программа</div></div>
-<a class="bonus__card c7" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&utm_content=blank" target="_blank" rel="noopener noreferrer" draggable="false"><div class="bonus__pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="33" fill="rgba(0,0,0,.08)"/><circle cx="50" cy="48" r="33" fill="#161616"/><path d="M38 60 62 36M43 36h19v19" fill="none" stroke="#FFDD00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="bonus__text">стать<br>курьером</div></a>
+<a class="bonus__card c7" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer" draggable="false"><div class="bonus__pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="33" fill="rgba(0,0,0,.08)"/><circle cx="50" cy="48" r="33" fill="#161616"/><path d="M38 60 62 36M43 36h19v19" fill="none" stroke="#FFDD00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="bonus__text">стать<br>курьером</div></a>
 </div>
 <div class="bonus__dots" id="bonusDots" aria-hidden="true"></div>
 </div>
@@ -190,7 +237,7 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
 <div class="bonus__card"><div class="cond__head"><div class="cond__name">такси до дома</div><div class="cond__desc">оплатим поездку, если слот закончился поздно</div></div><div class="cond__pic"><img src="https://optim.tildacdn.com/tila3737-3834-4538-b933-343666353463/-/format/webp/585171C6-E7EC-4A36-B.webp" alt="" loading="lazy" decoding="async" draggable="false"></div></div>
 <div class="bonus__card"><div class="cond__head"><div class="cond__name">свободное расписание</div><div class="cond__desc">сами выбираете время и завершаете слот, когда нужно</div></div><div class="cond__pic"><img src="https://optim.tildacdn.com/tila6563-3262-4066-b232-303831636230/-/format/webp/AC9213E0-59CB-41A4-8.webp" alt="" loading="lazy" decoding="async" draggable="false"></div></div>
 <div class="bonus__card"><div class="cond__head"><div class="cond__name">персональные помощники</div><div class="cond__desc">всегда на связи и ответят на любые вопросы</div></div><div class="cond__pic"><img src="https://optim.tildacdn.com/tila3436-6437-4430-b432-663436666465/-/format/webp/B6096F46-1972-4256-A.webp" alt="" loading="lazy" decoding="async" draggable="false"></div></div>
-<a class="bonus__card c7" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&utm_content=blank" target="_blank" rel="noopener noreferrer" draggable="false"><div class="bonus__pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="33" fill="rgba(0,0,0,.08)"/><circle cx="50" cy="48" r="33" fill="#161616"/><path d="M38 60 62 36M43 36h19v19" fill="none" stroke="#FFDD00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="bonus__text">стать<br>курьером</div></a>
+<a class="bonus__card c7" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer" draggable="false"><div class="bonus__pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="33" fill="rgba(0,0,0,.08)"/><circle cx="50" cy="48" r="33" fill="#161616"/><path d="M38 60 62 36M43 36h19v19" fill="none" stroke="#FFDD00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="bonus__text">стать<br>курьером</div></a>
 </div>
 <div class="bonus__dots" id="condDots" aria-hidden="true"></div>
 </div>
@@ -205,8 +252,13 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
 </div>
 </div>
 </section>
+<section class="steps" id="steps">
+<h2 class="steps__title">как стать курьером</h2>
+<ol class="steps__list"><li class="steps__card"><span class="steps__num">1</span><h3>Нажмите «Стать курьером»</h3><p>Откроется страница регистрации Яндекс Еды. Укажите номер телефона и подтвердите его кодом из СМС.</p></li><li class="steps__card"><span class="steps__num">2</span><h3>Заполните анкету</h3><p>Имя, город и как будете доставлять: пешком, на велосипеде или на авто.</p></li><li class="steps__card"><span class="steps__num">3</span><h3>Скачайте «Яндекс Про»</h3><p>Приложение есть в App Store, Google Play и RuStore. Войдите по тому же номеру, что указали в анкете.</p></li><li class="steps__card"><span class="steps__num">4</span><h3>Загрузите документы</h3><p>Сфотографируйте паспорт и добавьте то, что попросит приложение. Гражданам других стран нужны дополнительные документы.</p></li><li class="steps__card"><span class="steps__num">5</span><h3>Пройдите обучение</h3><p>Короткий инструктаж: как принимать заказы и доставлять их.</p></li><li class="steps__card"><span class="steps__num">6</span><h3>Получите термосумку и начинайте</h3><p>Где её забрать, подскажут после регистрации. Выберите удобное время и выходите на первые заказы.</p></li></ol>
+<a class="steps__cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer">Стать курьером</a>
+</section>
 </main>
-<a class="calc__float" id="calcFloat" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&utm_content=blank" target="_blank" rel="noopener noreferrer">Стать курьером</a>
+<a class="calc__float" id="calcFloat" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer">Стать курьером</a>
 <div class="city-picker" id="cityPicker" role="dialog" aria-modal="true" aria-label="Выбор города">
 <div class="city-picker__backdrop" id="cityPickerBackdrop"></div>
 <div class="city-picker__panel">
@@ -233,7 +285,7 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
 <script>(function(){var s=document.getElementById("cond");if(s){var t=[].slice.call(s.querySelectorAll(".bonus__card"));if(!("IntersectionObserver"in window)){t.forEach(function(e){e.classList.add("is-seen")});return}s.classList.add("js");var c=0,r=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){var n=i.target;n.style.transitionDelay=c++%3*90+"ms",n.classList.add("is-seen"),setTimeout(function(){n.style.transitionDelay=""},900),r.unobserve(n)}})},{threshold:.3});t.forEach(function(e){r.observe(e)})}})();</script>
 <script>(function(){[["bonusDots","bonusTrack"],["condDots","condTrack"]].forEach(function(m){var a=document.getElementById(m[0]),t=document.getElementById(m[1]);if(!a||!t)return;var f=0,y=0;function g(e,n){var s=t.children,r=t.scrollWidth-t.clientWidth,u=Math.round(e*(s.length-1)/(n-1)),i=e>=n-1?r:Math.min(r,Math.max(0,s[u].offsetLeft-t.offsetLeft)),o=t.scrollLeft;if(Math.abs(i-o)<2)return;cancelAnimationFrame(f),t.style.scrollSnapType="none",t.style.webkitScrollSnapType="none";var l=null,k=400;function M(E){l===null&&(l=E);var T=Math.min((E-l)/k,1),w=1-Math.pow(1-T,3);t.scrollLeft=o+(i-o)*w,T<1?f=requestAnimationFrame(M):(t.scrollLeft=i,t.style.scrollSnapType="",t.style.webkitScrollSnapType="")}f=requestAnimationFrame(M)}var d=0,v=0,c=!1;function h(e){return e.changedTouches?e.changedTouches[0]:e}function L(e){var n=h(e);d=n.clientX,v=n.clientY,c=!1}function b(e){var n=h(e);(Math.abs(n.clientX-d)>9||Math.abs(n.clientY-v)>9)&&(c=!0)}function p(e){if(e.type!=="click"){var n=h(e);(Math.abs(n.clientX-d)>9||Math.abs(n.clientY-v)>9)&&(c=!0)}if(c){c=!1;return}var s=Date.now();if(!(s-y<350)){for(var r=e.target,u=null;r&&r!==a;){if(r.tagName==="I"){u=r;break}r=r.parentNode}if(u){var i=[].slice.call(a.children),o=i.indexOf(u),l=i.length;o<0||l<2||(y=s,g(o,l))}}}a.addEventListener("pointerdown",L),a.addEventListener("touchstart",L,{passive:!0}),a.addEventListener("pointermove",b),a.addEventListener("touchmove",b,{passive:!0}),a.addEventListener("pointerup",p),a.addEventListener("touchend",p,{passive:!0}),a.addEventListener("click",p)})})();</script>
 <script>(function(){var f=document.getElementById("calcFloat"),h=document.querySelector(".hero"),c=document.querySelector(".calc__cta"),k=document.getElementById("contact");if(!f||!h||!c||!k||!("IntersectionObserver"in window))return;document.body.appendChild(f);var v=new Map([[h,true]]);var o=new IntersectionObserver(function(n){n.forEach(function(i){v.set(i.target,i.isIntersecting)});f.classList.toggle("is-on",![h,c,k].some(function(x){return v.get(x)}))},{threshold:[0,.3]});[h,c,k].forEach(function(x){o.observe(x)})})();</script>
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||typeof ym!=="function")return;var h=a.href;if(h.indexOf("reg.eda.yandex.ru")>-1)ym(115000571,"reachGoal","reg");else if(/max\.ru|wa\.me|t\.me/.test(h))ym(115000571,"reachGoal","messenger")},true);</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||typeof ym!=="function")return;var h=a.href;if(h.indexOf("reg.eda.yandex.ru")>-1)ym(113961313,"reachGoal","reg");else if(/max\.ru|wa\.me|t\.me/.test(h))ym(113961313,"reachGoal","messenger")},true);</script>
 </body>
 </html>
 <!-- ===== БЛОК «FAQ + КНОПКА» — вставить как HTML-блок (T123) в Tilda ===== -->
@@ -481,10 +533,25 @@ width="1000" height="900" alt="Курьер Яндекс Еды" fetchpriority="
 
   <!-- ===================== КНОПКА ===================== -->
   <footer class="faqb-footer">
-    <a class="faqb-footer__button" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=00c13ec6be83408da5d4c6e84f9b1cba&utm_content=blank" target="_blank" rel="noopener noreferrer">СТАТЬ КУРЬЕРОМ</a>
+    <a class="faqb-footer__button" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=fa8bf2f27726436eaebc6884bea0aa02&amp;utm_content=blank&amp;utm_campaign=site" target="_blank" rel="noopener noreferrer">СТАТЬ КУРЬЕРОМ</a>
   </footer>
 </div>
 
+<footer class="site-foot">
+<div class="site-foot__lockup"><div class="site-foot__name"><span>Яндекс</span><img class="site-foot__logo" src="https://optim.tildacdn.com/tila3435-3633-4536-a536-393535653837/-/resize/240x/-/format/webp/B44D4E66-DB98-4517-B.webp" alt="" width="93" height="100" loading="lazy"><span>Еда</span></div><div class="site-foot__tag">Партнёр</div></div>
+<p class="site-foot__req">ИП Казаков Дмитрий Сергеевич<br>ИНН 270501617531<br>ОГРНИП 326270000038104</p>
+<details class="site-foot__policy" id="policy"><summary>Политика обработки данных</summary>
+<p>Оператор: ИП Казаков Дмитрий Сергеевич, ИНН 270501617531, ОГРНИП 326270000038104.</p>
+<p><b>Какие данные:</b> файлы cookie, IP-адрес, сведения об устройстве и браузере, действия на странице (клики, прокрутка, запись визита через Вебвизор).</p>
+<p><b>Зачем:</b> анализировать посещаемость, улучшать сайт и оценивать эффективность рекламы. Для этого используется сервис «Яндекс Метрика» (ООО «ЯНДЕКС»).</p>
+<p><b>Срок:</b> до достижения этих целей или до отзыва согласия. Cookie можно отключить или удалить в настройках браузера.</p>
+<p><b>Ваши права:</b> запросить сведения о своих данных, их уточнение или удаление, отозвать согласие. Напишите в <a href="https://wa.me/79941007275" target="_blank" rel="noopener noreferrer">WhatsApp +7 994 100-72-75</a>.</p>
+<p>Регистрация курьера проходит на сайте Яндекс Еды и регулируется его правилами.</p>
+</details>
+<p class="site-foot__copy">© 2026</p>
+</footer>
+<div class="cookie" id="cookie" hidden><p>Мы используем cookie и Яндекс Метрику. <a href="#policy" id="cookieMore">Подробнее</a></p><button type="button" id="cookieOk">Понятно</button></div>
+<script>(function(){var c=document.getElementById("cookie"),k="cookie_ok",seen;try{seen=localStorage.getItem(k)}catch(e){}if(!seen)c.hidden=false;document.getElementById("cookieOk").onclick=function(){c.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};document.getElementById("cookieMore").onclick=function(){setTimeout(function(){document.getElementById("policy").open=true})}})();</script>
 <script>
   // ===== Аккордеон: работает только внутри .faqb-wrap =====
   (function () {
