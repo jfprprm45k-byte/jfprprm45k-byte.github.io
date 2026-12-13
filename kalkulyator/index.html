@@ -5,6 +5,7 @@
 .calc__float{display:none!important}
 </style>
 <meta charset="UTF-8">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
@@ -791,3 +792,24 @@ a,button,input,.calc__seg,.bonus__dots i{touch-action:manipulation;-webkit-tap-h
 .cond.js .bonus__card,.cond.js .bonus__card .cond__pic img{opacity:1!important;transform:none!important;transition:none!important}
 .cond .bonus__card .cond__pic{animation:none!important}
 </style>
+
+<style>
+/* подвал: белая спираль без жёлтой плашки */
+.site-foot .site-foot__logo{filter:grayscale(1) invert(1) contrast(3);mix-blend-mode:screen}
+</style>
+
+<style>
+/* iPhone не подсвечивает номера как ссылки */
+.site-foot__req a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
+/* фото нельзя зажать, перетащить и сохранить */
+img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+a.bonus__card{-webkit-touch-callout:none}
+/* текст в карточках можно копировать */
+.bonus__text,.cond__name,.cond__desc{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.bonus__card ::selection{background:#4b9bfa55}
+</style>
+<script>
+['contextmenu','dragstart'].forEach(function(t){
+  document.addEventListener(t,function(e){ if(e.target.closest && e.target.closest('img,.bonus__pic,.cond__pic,.hero__img')) e.preventDefault(); });
+});
+</script>
